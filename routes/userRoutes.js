@@ -2,12 +2,13 @@ import express from 'express';
 import db from '../dbConnection.js';
 import jwt from 'jsonwebtoken';
 import { userSignupSchema, userLoginSchema } from '../schema/user.schema.js';
+import { userValidate } from '../middleware/user.validate.js';
 
 const userRoutes = express.Router();
 const JWT_SECRET = process.env.JWT_SECRET;
 
 /* signup */
-userRoutes.post('/signup', (req, res) => {
+userRoutes.post('/signup', userValidate(userSignupSchema), (req, res) => {
     const validation = userSignupSchema.safeParse(req.body);
     if (!validation.success) {
         return res.status(400).json({ error: validation.error.message });
@@ -28,7 +29,7 @@ userRoutes.post('/signup', (req, res) => {
 });
 
 /* login */
-userRoutes.post('/login', (req, res) => {
+userRoutes.post('/login', userValidate(userLoginSchema), (req, res) => {
     const validation = userLoginSchema.safeParse(req.body);
     if (!validation.success) {
         return res.status(400).json({ error: validation.error.issues });

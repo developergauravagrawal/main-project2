@@ -12,6 +12,4 @@ export const cartItemSchema = z.object ({
 // Schema for ID parameters (used in GET by ID, PUT, DELETE)
 export const cartItemIdSchema = z.object({
     id: z.string().regex(/^\d+$/, { message: "ID must be a numeric string" }).transform(Number)
-});
-
-export default cartItemSchema;
+}); 

@@ -14,4 +14,3 @@ export const cartSchema = z.object ({
 })
 
 
-export default cartSchema;
