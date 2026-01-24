@@ -12,5 +12,10 @@ export const orderSchema = z.object ({
     create_at : z.string().datetime().optional()
 })
 
+// Schema for URL Parameters (GET/:id, DELETE/:id)
+export const orderIdSchema = z.object({
+    id: z.string().regex(/^\d+$/, "ID must be a numeric string").transform(Number)
+});
+
 
 export default orderSchema;

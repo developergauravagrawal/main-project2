@@ -1,16 +1,29 @@
-import {z } from 'zod';
-import db from '../dbConnection.js';
+// schemas/paymentMethodSchema.js
+import { z } from 'zod';
 
-export const paymentMethodSchema = z.object({
-  method_name: z
-    .string({
-      required_error: "method_name is required",
-      invalid_type_error: "method_name must be a string",
-    })
-    .trim() // Removes leading/trailing whitespace
-    .min(1, "method_name cannot be empty")
-    // Optional: Add a max length if your DB column is VARCHAR(50) or similar
-    .max(100, "method_name is too long"), 
+// Schema for POST and PUT requests (Validating the Body)
+export const createPaymentMethodSchema = z.object({
+    body: z.object({
+        method_name: z.string({
+            required_error: "Method name is required",
+            invalid_type_error: "Method name must be a string",
+        }).min(2, "Method name must be at least 2 characters long"),
+    }),
 });
 
-export default paymentMethodSchema;
+// Schema for requests requiring an ID (GET by ID, PUT, DELETE)
+export const paymentMethodIdSchema = z.object({
+    params: z.object({
+        id: z.string().regex(/^\d+$/, "ID must be a numeric string"),
+    }),
+});
+
+// For PUT, we often need both ID (params) and Data (body)
+export const updatePaymentMethodSchema = z.object({
+    params: z.object({
+        id: z.string().regex(/^\d+$/, "ID must be a numeric string"),
+    }),
+    body: z.object({
+        method_name: z.string().min(2, "Method name must be at least 2 characters long"),
+    }),
+});
