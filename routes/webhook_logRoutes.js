@@ -1,7 +1,7 @@
 import express from 'express';
 import db from '../dbConnection.js';
 import { webhookLogSchema, webhookLogIdSchema } from '../schema/webhook_log.schema.js';
-import { webhookValidate } from '../middleware/webhook_log.validate.js';
+import webhookValidate  from '../middleware/webhook_log.validate.js';
 
 const webhook_logRoutes = express.Router();
 
